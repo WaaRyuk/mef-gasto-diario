@@ -22,6 +22,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Ejecutar script anio actual
         run: python scripts/extraer_ejecucion_anio_actual.py
+      - name: Asignar devengado por transferencia (criterio OPPIC)
+        run: python scripts/asignar_devengado.py
       - name: Guardar resultado como artefacto
         uses: actions/upload-artifact@v4
         with:
@@ -33,7 +35,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p output
           cp ejecucion_*.csv output/
-          git add output/ejecucion_*.csv
-          git commit -m "Actualiza ejecucion MATRIZ anio actual" || echo "Sin cambios"
+          git add output/ejecucion_*.csv output/tablero_transferencias.csv output/control_transferencias.csv
+          git commit -m "Actualiza ejecucion MATRIZ y tablero de transferencias" || echo "Sin cambios"
           git pull --rebase origin main
           git push

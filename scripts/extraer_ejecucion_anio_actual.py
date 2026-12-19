@@ -2,7 +2,7 @@
 Ejecucion del anio en curso de los proyectos de MATRIZ, filtrando SOLO el
 RUBRO 13 (DONACIONES Y TRANSFERENCIAS).
 
-- Cruce: columna B (PROYECTO) de MATRIZ.xlsx contra PRODUCTO_PROYECTO.
+- Cruce: columna PROYECTO (CUI) de la hoja MATRIZ de MATRIZ.xlsx contra PRODUCTO_PROYECTO.
 - Filtro adicional: RUBRO = '13', aplicado ANTES de agregar.
 - Agregacion en dos pasos, igual que el script original.
 
@@ -54,15 +54,18 @@ TIPOS_VARCHAR = [
 
 
 def cargar_codigos_matriz(path):
-    matriz = pd.read_excel(path, sheet_name=0, usecols=[0, 1],
-                           names=["ACTIVIDAD", "PROYECTO"], header=0)
+    # Lee la hoja MATRIZ (base corregida OPPIC) y toma el CUI de la columna
+    # llamada PROYECTO, sin importar su posicion. El cruce sigue siendo por CUI.
+    hojas = pd.ExcelFile(path).sheet_names
+    hoja = "MATRIZ" if "MATRIZ" in hojas else hojas[0]
+    matriz = pd.read_excel(path, sheet_name=hoja, dtype={"PROYECTO": str})
     codigos_proyecto, filas_sin_codigo = set(), []
     for _, fila in matriz.iterrows():
-        proy = fila["PROYECTO"]
-        if pd.notna(proy):
-            codigos_proyecto.add(str(int(proy)))
+        proy = str(fila["PROYECTO"]).strip() if pd.notna(fila["PROYECTO"]) else ""
+        if proy.replace(".0", "").isdigit():
+            codigos_proyecto.add(proy.replace(".0", ""))
         else:
-            ref = fila["ACTIVIDAD"]
+            ref = fila.get("NOMBRE PROYECTO", fila.iloc[0])
             filas_sin_codigo.append(str(ref)[:80] if pd.notna(ref) else "(fila vacia)")
     print(f"MATRIZ: {len(matriz)} filas -> {len(codigos_proyecto)} codigos PROYECTO, "
           f"{len(filas_sin_codigo)} sin codigo PROYECTO (se excluyen)")
