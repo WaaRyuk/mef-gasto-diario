@@ -1,13 +1,13 @@
 {
-  "huella_cuis": "ac1c8c1d76bf9ff5a1c26bcf47cab3b8",
-  "n_cuis": 177,
+  "huella_cuis": "85004251deb3d48866bb75ffca585972",
+  "n_cuis": 175,
   "archivos": {
-    "detalle": "2026-12-30 14:02:19",
-    "formato12b": "2026-12-27 13:04:42",
-    "estado_situacional": "2026-12-27 13:05:11",
+    "detalle": "2026-12-31 14:03:12",
+    "formato12b": "2026-12-31 13:30:07",
+    "estado_situacional": "2026-12-31 13:33:29",
     "expediente_tecnico": "2026-12-30 13:03:28",
-    "componentes": "2026-12-27 13:03:32",
-    "brechas": "2026-12-30 12:31:34",
-    "cierre": "2026-12-30 14:01:36"
+    "componentes": "2026-12-31 13:26:57",
+    "brechas": "2026-12-31 12:31:47",
+    "cierre": "2026-12-31 14:01:49"
   }
 }
